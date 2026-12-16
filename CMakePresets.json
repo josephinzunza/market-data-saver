@@ -1,0 +1,115 @@
+{
+  "version": 6,
+  "configurePresets": [
+      {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}"
+    },
+    {
+      "name": "linux-base",
+	  "hidden": true,
+	  "inherits": "base",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      },
+	  "cacheVariables": {
+		  "CMAKE_CXX_COMPILER": "g++"
+	  }
+    },
+	{
+      "name": "windows-base",
+	  "hidden": true,
+	  "inherits": "base",
+	        "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+	  "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "cl.exe"
+      }
+    },
+	{
+		"name": "linux-debug",
+		"displayName": "Linux G++ (Debug)",
+		"inherits": "linux-base",
+		"cacheVariables": {
+			"CMAKE_BUILD_TYPE": "Debug"
+		}
+	},
+	{
+		"name": "linux-relwithdebinfo",
+		"displayName": "Linux G++ (RelWithDebInfo)",
+		"inherits": "linux-base",
+		"cacheVariables": {
+			"CMAKE_BUILD_TYPE": "RelWithDebInfo"
+		}
+	},
+	{
+		"name": "linux-release",
+		"displayName": "Linux G++ (Release)",
+		"inherits": "linux-base",
+		"cacheVariables": {
+			"CMAKE_BUILD_TYPE": "Release"
+		}
+	},
+	{
+		"name": "windows-debug",
+		"displayName": "Windows MSVC (Debug)",
+		"inherits": "windows-base",
+		"cacheVariables": {
+			"CMAKE_BUILD_TYPE": "Debug"
+		}
+	},
+	{
+		"name": "windows-relwithdebinfo",
+		"displayName": "Windows MSVC (RelWithDebInfo)",
+		"inherits": "windows-base",
+		"cacheVariables": {
+			"CMAKE_BUILD_TYPE": "RelWithDebInfo"
+		}
+	},
+	{
+		"name": "windows-release",
+		"displayName": "windows MSVC (Release)",
+		"inherits": "windows-base",
+		"cacheVariables": {
+			"CMAKE_BUILD_TYPE": "Release"
+		}
+	}
+  ],
+    "buildPresets": [
+	{
+      "name": "windows-debug",
+      "configurePreset": "windows-debug"
+    },
+	{
+      "name": "windows-relwithdebinfo",
+      "configurePreset": "windows-relwithdebinfo"
+    },
+    {
+      "name": "windows-release",
+      "configurePreset": "windows-release"
+    },
+    {
+      "name": "linux-debug",
+      "configurePreset": "linux-debug"
+    },
+	{
+      "name": "linux-relwithdebinfo",
+      "configurePreset": "linux-relwithdebinfo"
+    },
+    {
+      "name": "linux-release",
+      "configurePreset": "linux-release"
+    }
+  ]
+}
